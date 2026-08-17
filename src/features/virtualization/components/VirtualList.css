@@ -1,0 +1,37 @@
+.container {
+  height: 500px;
+  width: 100%;
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.spacer {
+  position: relative;
+  width: 100%;
+}
+
+.visible-wrapper {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+}
+
+.item {
+  width: 90%;
+  margin: 0 auto;
+  height: 50px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.item:hover {
+  background: #f9f9f9;
+}

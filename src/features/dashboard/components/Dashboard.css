@@ -1,0 +1,45 @@
+.dashboard-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.filter-section {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px 0;
+}
+
+.widgets-container {
+  min-height: 500px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .widgets-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-select {
+  min-width: 120px;
+  padding: 10px 14px;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-select:hover {
+  border-color: #aaa;
+}
+
+.filter-select:focus {
+  border-color: #333;
+}
