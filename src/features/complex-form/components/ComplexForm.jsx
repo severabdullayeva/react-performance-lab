@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 
 import { mockDb } from "../../../data/mockDB";
 
@@ -20,6 +20,8 @@ const ComplexForm = () => {
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
   const [saveStatus, setSaveStatus] = useState("");
+
+  const isInitialLoad = useRef(true);
 
   const checkEmail = useCallback(async (email) => {
     await new Promise((res) => setTimeout(res, 500));
@@ -239,31 +241,58 @@ const ComplexForm = () => {
   };
 
   useEffect(() => {
-    if (!isFormValid()) {
-      setSaveStatus("");
+    if (isInitialLoad.current) {
       return;
     }
+
+    const dataToSave = {
+      email: complexForm.email,
+      userName: complexForm.userName,
+      firstName: complexForm.firstName,
+      lastName: complexForm.lastName,
+      bio: complexForm.bio,
+    };
 
     setSaveStatus("Saving...");
 
     const id = setTimeout(() => {
-      localStorage.setItem("complexForm", JSON.stringify(complexForm));
+      localStorage.setItem("complexForm", JSON.stringify(dataToSave));
+
       setSaveStatus("Saved");
     }, 1000);
 
     return () => clearTimeout(id);
-  }, [complexForm, errors]);
+  }, [
+    complexForm.email,
+    complexForm.userName,
+    complexForm.firstName,
+    complexForm.lastName,
+    complexForm.bio,
+  ]);
 
   useEffect(() => {
     const savedForm = localStorage.getItem("complexForm");
 
     if (savedForm) {
       try {
-        setComplexForm(JSON.parse(savedForm));
+        const parsedForm = JSON.parse(savedForm);
+
+        setComplexForm((prev) => ({
+          ...prev,
+          email: parsedForm.email || "",
+          userName: parsedForm.userName || "",
+          firstName: parsedForm.firstName || "",
+          lastName: parsedForm.lastName || "",
+          bio: parsedForm.bio || "",
+
+          password: "",
+        }));
       } catch (error) {
         console.log("Failed to load saved form");
       }
     }
+
+    isInitialLoad.current = false;
   }, []);
 
   const isFormValid = () => {
@@ -278,6 +307,7 @@ const ComplexForm = () => {
       <div className="form-container">
         <div className="form-header">
           <h1>Create Profile</h1>
+
           <p>Create your profile by filling in the form below.</p>
         </div>
 

@@ -1,4 +1,3 @@
-
 const FormField = ({
   label,
   id,
@@ -20,13 +19,9 @@ const FormField = ({
         onChange={onChange}
       />
 
-      {error && (
-        <p className="error-message">{error}</p>
-      )}
+      {error && <p className="error-message">{error}</p>}
 
-      {value && !error && (
-        <p className="success-message">✓ Valid</p>
-      )}
+      {value && !error && <p className="success-message">✓ Valid</p>}
     </div>
   );
 };
