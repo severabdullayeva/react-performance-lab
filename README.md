@@ -1,16 +1,60 @@
-# React + Vite
+# React Advanced Practice
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React practice project focused on form validation, localStorage, performance optimization, memoization, and virtualization.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Complex form with controlled inputs
+- Debounced form validation
+- Async email and username validation
+- Password validation
+- Form submission handling
+- Auto-save with `localStorage`
+- Restore saved form data
+- Password excluded from `localStorage`
+- Dynamic dashboard
+- Widget filtering
+- `React.memo`
+- `useMemo`
+- `useCallback`
+- Custom Hooks
+- List virtualization
+- Infinite scrolling
+- `requestAnimationFrame`
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- CSS
+- React Hooks
+- LocalStorage
 
-## Expanding the ESLint configuration
+## Concepts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `useState`
+- `useEffect`
+- `useCallback`
+- `useMemo`
+- `useRef`
+- `React.memo`
+- Custom Hooks
+- Form Validation
+- Debouncing
+- LocalStorage
+- Performance Optimization
+- Virtualization
+- Infinite Scrolling
+
+## Security
+
+- Passwords are not stored in `localStorage`
+- Client-side validation is implemented for better UX
+- Production applications should also use server-side validation
+- XSS and SQL Injection protection should be handled before production
+
+## Author
+
+**Sevər Abdullayeva**
+
+Frontend Developer | React.js | JavaScript
